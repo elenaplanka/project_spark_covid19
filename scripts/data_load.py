@@ -11,7 +11,6 @@ spark = SparkSession.builder \
     .config("spark.driver.bindAddress", "0.0.0.0") \
     .getOrCreate()
 
-#df = spark.read.csv("/Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data/thermopoints.csv", header=True, sep=';')
 df = spark.read.csv("/Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data/metadata.csv", header=True, sep=',')
 
 print("Схема данных:")
