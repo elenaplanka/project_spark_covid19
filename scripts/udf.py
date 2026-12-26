@@ -45,7 +45,7 @@ df_clean = df_clean.withColumn(
 )
 df_clean.select("age", "age_category").show(20, truncate=False)
 
-#Унификация диагнозов - будем использовать встроенные возможности Spark  для  больших датасетов - оптимальнее
+#Унификация диагнозов
 
 finding = F.lower(F.trim(F.col("finding")))
 
