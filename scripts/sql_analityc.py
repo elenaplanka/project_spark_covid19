@@ -80,20 +80,6 @@ distribution.show(truncate=False)
 for i, finding in enumerate(top_findings, start=1):
     print(f"d{i}: {finding}")
 
-#sex_diagnosis_stats = spark.sql("""
-#    SELECT
-#        COALESCE(sex, 'Unknown') AS sex,
-#        COALESCE(finding, 'Unknown') AS finding,
-#        COUNT(*) AS count
-#    FROM clinical_data
-#    GROUP BY COALESCE(sex, 'Unknown'), COALESCE(finding, 'Unknown')
-#    ORDER BY sex, count DESC
-#""")
-#
-#sex_diagnosis_stats.show()
-
-
-
 print("\n Оконная функция (топ-3 по возрасту в каждой группе диагнозов)")
 top3_diagnosis = spark.sql("""
     SELECT patientid, finding, age, age_rank
