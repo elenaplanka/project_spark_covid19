@@ -23,17 +23,18 @@
 
 ```
 covid-pyspark-analytics/
-└── scripts/
+├── Dockerfile              # образ для Spark-контейнеров
+├── docker-compose.yml      # контейнеры Spark Master и Spark Worker
+├── covid_pyspark.pptx      # презентация по архитектуре проекта и характеристике датасета
+├── data/                   # папка для датасета и  сохранения результатов       
+│   ├── metadata.csv        # метаданные датасета
+└── scripts/                # папка со скриптами 
+    ├── VZ.py               # визуализация результатов
+    ├── block_quality.py    # предобработка и анализ качества данных
     ├── check_env.py        # проверка окружения и запуска Spark-сессии
     ├── data_load.py        # проверка базовых операций с данными
-    ├── block_quality.py    # предобработка и анализ качества данных
     ├── sql_analityc.py     # SQL-аналитика (Spark SQL)
-    ├── udf.py              # обработка данных в PySpark (UDF)
-    ├── VZ.py               # визуализация результатов
-    ├── data/               # папка для датасета и  сохранения результатов
-    |   ├── metadata.csv    # метаданные датасета               
-    ├── docker-compose.yml  # контейнеры Spark Master и Spark Worker
-    └── Dockerfile          # образ для Spark-контейнеров
+    └── udf.py              # обработка данных в PySpark (UDF)
 ```
 
 ## Требования
