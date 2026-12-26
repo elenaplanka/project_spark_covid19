@@ -1,0 +1,25 @@
+services:
+  spark-master:
+    build: .
+    container_name: covid-spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    volumes:
+      - /Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data:/Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+
+  spark-worker:
+    build: .
+    container_name: covid-spark-worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    depends_on:
+      - spark-master
+    volumes:
+      - /Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data:/Users/kocenkovaelena/MIFI/3_semestr/BigData/covid19/data
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+      - SPARK_WORKER_MEMORY=2g
+      - SPARK_WORKER_CORES=2
